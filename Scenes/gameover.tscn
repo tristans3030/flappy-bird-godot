@@ -1,0 +1,53 @@
+[gd_scene format=3 uid="uid://bct77lhddxwqs"]
+
+[ext_resource type="Script" uid="uid://cewse3nvtu1g4" path="res://Scripts/game_over_screen.gd" id="1_fg4p2"]
+
+[node name="gameover" type="CanvasLayer" unique_id=1385490457]
+
+[node name="Game Over Screen" type="Control" parent="." unique_id=1524341573]
+process_mode = 3
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_fg4p2")
+
+[node name="ColorRect" type="ColorRect" parent="Game Over Screen" unique_id=1927517009]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -232.0
+offset_top = -151.0
+offset_right = 232.0
+offset_bottom = 151.0
+grow_horizontal = 2
+grow_vertical = 2
+scale = Vector2(1, 1.1066208)
+color = Color(0, 0, 0, 0.7411765)
+
+[node name="VBoxContainer" type="VBoxContainer" parent="Game Over Screen/ColorRect" unique_id=633329692]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="Game Over" type="Label" parent="Game Over Screen/ColorRect/VBoxContainer" unique_id=1855690891]
+layout_mode = 2
+text = "Game Over"
+
+[node name="Restart" type="Button" parent="Game Over Screen/ColorRect/VBoxContainer" unique_id=886813912]
+layout_mode = 2
+text = "Restart"
+
+[node name="Quit" type="Button" parent="Game Over Screen/ColorRect/VBoxContainer" unique_id=324666512]
+layout_mode = 2
+text = "Quit"

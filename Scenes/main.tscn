@@ -1,11 +1,16 @@
 [gd_scene format=3 uid="uid://dth5517eexvpt"]
 
-[ext_resource type="PackedScene" path="res://Scenes/background.tscn" id="1_jjgbg"]
+[ext_resource type="PackedScene" uid="uid://c3k1wi6shhf0d" path="res://Scenes/background.tscn" id="1_jjgbg"]
+[ext_resource type="Script" uid="uid://bvsn1udicy6n0" path="res://Scripts/main.gd" id="1_jjvhh"]
 [ext_resource type="PackedScene" uid="uid://e5w7851c4cj3" path="res://Scenes/player.tscn" id="2_bo1nx"]
+[ext_resource type="PackedScene" uid="uid://bct77lhddxwqs" path="res://Scenes/gameover.tscn" id="3_8gbba"]
 
 [node name="Main" type="Node2D" unique_id=1780071524]
+script = ExtResource("1_jjvhh")
 
 [node name="Background" parent="." unique_id=1358063347 instance=ExtResource("1_jjgbg")]
 
-[node name="Player" parent="Background" unique_id=813581469 instance=ExtResource("2_bo1nx")]
+[node name="Player" parent="." unique_id=813581469 instance=ExtResource("2_bo1nx")]
 position = Vector2(132, 240)
+
+[node name="gameover" parent="." unique_id=1385490457 instance=ExtResource("3_8gbba")]

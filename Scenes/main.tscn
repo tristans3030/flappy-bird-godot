@@ -6,9 +6,11 @@
 [ext_resource type="PackedScene" uid="uid://bct77lhddxwqs" path="res://Scenes/gameover.tscn" id="3_8gbba"]
 [ext_resource type="Script" uid="uid://lt08iqkfnw1e" path="res://Scripts/background.gd" id="3_kry3j"]
 [ext_resource type="FontFile" uid="uid://csy4hld411oso" path="res://Assets/Fonts/public_pixel/PublicPixel.ttf" id="6_21xkr"]
+[ext_resource type="PackedScene" uid="uid://bx8hrd5lrwwff" path="res://pipes.tscn" id="7_6bp64"]
 
 [node name="Main" type="Node2D" unique_id=1780071524]
 script = ExtResource("1_jjvhh")
+pipe_scene = ExtResource("7_6bp64")
 
 [node name="Background" parent="." unique_id=1358063347 instance=ExtResource("1_jjgbg")]
 script = ExtResource("3_kry3j")
@@ -47,3 +49,11 @@ theme_override_constants/outline_size = 12
 theme_override_fonts/font = ExtResource("6_21xkr")
 theme_override_font_sizes/font_size = 12
 text = "Press Space, Up Arrow, or Click to Start"
+
+[node name="Pipes" parent="." unique_id=1608825735 instance=ExtResource("7_6bp64")]
+position = Vector2(696, 220)
+
+[node name="PipeTimer" type="Timer" parent="." unique_id=105203126]
+wait_time = 3.0
+
+[node name="ScoreTimer" type="Timer" parent="." unique_id=770629943]

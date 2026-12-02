@@ -1,0 +1,58 @@
+[gd_scene format=3 uid="uid://dth5517eexvpt"]
+
+[ext_resource type="PackedScene" uid="uid://c3k1wi6shhf0d" path="res://Scenes/background.tscn" id="1_jjgbg"]
+[ext_resource type="Script" uid="uid://bvsn1udicy6n0" path="res://Scripts/main.gd" id="1_jjvhh"]
+[ext_resource type="PackedScene" uid="uid://e5w7851c4cj3" path="res://Scenes/player.tscn" id="2_bo1nx"]
+[ext_resource type="PackedScene" uid="uid://bct77lhddxwqs" path="res://Scenes/gameover.tscn" id="3_8gbba"]
+[ext_resource type="Script" uid="uid://lt08iqkfnw1e" path="res://Scripts/background.gd" id="3_kry3j"]
+[ext_resource type="FontFile" uid="uid://csy4hld411oso" path="res://Assets/Fonts/public_pixel/PublicPixel.ttf" id="6_21xkr"]
+[ext_resource type="PackedScene" uid="uid://bx8hrd5lrwwff" path="res://pipes.tscn" id="7_6bp64"]
+
+[node name="Main" type="Node2D" unique_id=1780071524]
+script = ExtResource("1_jjvhh")
+
+[node name="Background" parent="." unique_id=1358063347 instance=ExtResource("1_jjgbg")]
+script = ExtResource("3_kry3j")
+
+[node name="Player" parent="." unique_id=813581469 instance=ExtResource("2_bo1nx")]
+position = Vector2(132, 240)
+
+[node name="gameover" parent="." unique_id=1385490457 instance=ExtResource("3_8gbba")]
+
+[node name="Start Text" type="CanvasLayer" parent="." unique_id=737440043]
+
+[node name="Control" type="Control" parent="Start Text" unique_id=344528207]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="Label" type="Label" parent="Start Text/Control" unique_id=1898615792]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -239.0
+offset_top = -43.0
+offset_right = 241.0
+offset_bottom = -20.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_colors/font_outline_color = Color(1, 0.53333336, 0, 1)
+theme_override_constants/line_spacing = 3
+theme_override_constants/outline_size = 12
+theme_override_fonts/font = ExtResource("6_21xkr")
+theme_override_font_sizes/font_size = 12
+text = "Press Space, Up Arrow, or Click to Start"
+
+[node name="Pipes" parent="." unique_id=1608825735 instance=ExtResource("7_6bp64")]
+position = Vector2(696, 220)
+
+[node name="PipeTimer" type="Timer" parent="." unique_id=105203126]
+wait_time = 3.0
+
+[node name="ScoreTimer" type="Timer" parent="." unique_id=770629943]

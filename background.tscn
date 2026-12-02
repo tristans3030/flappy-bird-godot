@@ -7,7 +7,7 @@
 script = ExtResource("1_i7s6n")
 
 [node name="Background" type="Parallax2D" parent="." unique_id=1776395155]
-repeat_size = Vector2(501.985, 0)
+repeat_size = Vector2(508.48, 0)
 autoscroll = Vector2(-100, 0)
 repeat_times = 3
 

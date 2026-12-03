@@ -13,6 +13,8 @@ config_version=5
 config/name="Flappy-Bird-Godot"
 run/main_scene="uid://dth5517eexvpt"
 config/features=PackedStringArray("4.6", "GL Compatibility")
+boot_splash/bg_color=Color(0.6, 0.9019608, 0.37254903, 1)
+boot_splash/image="uid://vu3675q5yx2o"
 config/icon="res://icon.svg"
 
 [autoload]

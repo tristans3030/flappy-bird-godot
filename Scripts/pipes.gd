@@ -1,31 +1,52 @@
-extends TileMapLayer
+extends Node2D
+
+# Nodes
+@onready var pipe_scene = preload("res://Scenes/pipe.tscn")
+@onready var pipe_timer: Timer = $PipeTimer
+
+
 
 # Pipe settings
-@export var speed: float = 120.0
+@export var speed: float = 50.0 # Speed of pipes in px/sec
 @export var min_y: float = 200.0
 @export var max_y: float = 310.0
 @export var despawn_x: float = -300
 
 # Pipe variables
-var paused: bool = true
+@export var paused: bool = false # Stops pipe movement
+
+# Pipe spawning variables
+@export var pipe_spawn_x: float = 700.0
 
 
 # Called when the node enters the scene tree for the first time.
 func _ready() -> void:
-	# Picks a random height
-	position.y = randf_range(min_y, max_y)
+	pipe_timer.timeout.connect(_on_pipe_timer_timeout)
+	
 
 
 # Called every frame. 'delta' is the elapsed time since the previous frame.
 func _process(delta: float) -> void:
-	if not paused:
-		position.x -= speed * delta
+	pass
 
-		if position.x < despawn_x:
-			queue_free()
 
-func unpause() -> void:
-	paused = false
 
-func pause() -> void:
-	paused = true
+
+
+# Starts spawning pipes
+func start_pipe_spawn() -> void:
+	pipe_timer.start()
+
+func stop_pipe_spawn() -> void:
+	pipe_timer.stop()
+
+
+func _on_pipe_timer_timeout() -> void:
+	
+
+	var pipe_instance: TileMapLayer = pipe_scene.instantiate()
+	
+	add_child(pipe_instance)
+	pipe_instance.global_position.x = pipe_spawn_x
+	print("New pipe instance created at position ", pipe_instance.global_position)
+

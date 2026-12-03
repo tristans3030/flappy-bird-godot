@@ -54,6 +54,16 @@ func _physics_process(delta: float) -> void:
 
 		move_and_slide()
 
+		for i in range(get_slide_collision_count()): # Repeats for every collision in that list
+			var collision := get_slide_collision(i) # Extracts one of the collisions
+			var collider := collision.get_collider() # Gets the collider
+			if collider == null:
+				continue
+
+			if collider.name == "CollisionArea" or collider.is_in_group("pipe"): # If the collision is from the pipe
+				_on_hit_obstacle(collider) # Call this function
+				break # Break
+
 	# Prevent going to high
 	if global_position.y < top_limit: # If the bird is higher than the limit,
 		global_position.y = top_limit # Set their position to the limit
@@ -63,6 +73,10 @@ func _physics_process(delta: float) -> void:
 	if global_position.y >= bottom_limit:
 		global_position.y = bottom_limit
 		die()
+
+func _on_hit_obstacle(collider: Object) -> void:
+	print("Collided with: ", collider.name)
+	die()
 
 func die() -> void:
 	if is_dead:

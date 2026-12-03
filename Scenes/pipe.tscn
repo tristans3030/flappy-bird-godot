@@ -1,0 +1,46 @@
+[gd_scene format=4 uid="uid://mafyi1jodyc6"]
+
+[ext_resource type="Texture2D" uid="uid://c56bit7nl456m" path="res://Assets/Pipes.PNG" id="1_hnit7"]
+[ext_resource type="Script" uid="uid://m8lnq4jg0t6o" path="res://Scripts/pipe.gd" id="2_p1buf"]
+
+[sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_og227"]
+texture = ExtResource("1_hnit7")
+0:0/0 = 0
+1:0/0 = 0
+2:0/0 = 0
+
+[sub_resource type="TileSet" id="TileSet_l4tgv"]
+sources/0 = SubResource("TileSetAtlasSource_og227")
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_og227"]
+size = Vector2(15.200002, 128.2)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_l4tgv"]
+size = Vector2(5.8999987, 31.2)
+
+[node name="Pipe" type="TileMapLayer" unique_id=1815679616]
+tile_map_data = PackedByteArray("AAAAAAEAAAAAAAAAAAAAAP7/AAACAAAAAAAAAAIAAAABAAAAAAAAAAMAAAABAAAAAAAAAAQAAAABAAAAAAAAAAUAAAABAAAAAAAAAAYAAAABAAAAAAAAAAcAAAABAAAAAAAAAAgAAAABAAAAAAAAAP3/AAABAAAAAAAAAPz/AAABAAAAAAAAAPv/AAABAAAAAAAAAPr/AAABAAAAAAAAAPn/AAABAAAAAAAAAPj/AAABAAAAAAAAAPf/AAABAAAAAAA=")
+tile_set = SubResource("TileSet_l4tgv")
+collision_visibility_mode = 1
+script = ExtResource("2_p1buf")
+
+[node name="CollisionArea" type="StaticBody2D" parent="." unique_id=1267947244]
+scale = Vector2(0.99999994, 0.99999994)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="CollisionArea" unique_id=1894981263]
+position = Vector2(7.999998, 80.499985)
+scale = Vector2(0.99999976, 0.99999976)
+shape = SubResource("RectangleShape2D_og227")
+
+[node name="CollisionShape2D2" type="CollisionShape2D" parent="CollisionArea" unique_id=1490975862]
+position = Vector2(7.9999995, -80.59999)
+scale = Vector2(0.99999976, 0.99999976)
+shape = SubResource("RectangleShape2D_og227")
+
+[node name="ScoreArea" type="Area2D" parent="." unique_id=58732742]
+scale = Vector2(0.99999994, 0.99999994)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="ScoreArea" unique_id=7426865]
+position = Vector2(12.949998, 9.536741e-07)
+scale = Vector2(0.99999976, 0.99999976)
+shape = SubResource("RectangleShape2D_l4tgv")

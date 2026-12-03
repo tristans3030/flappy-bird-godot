@@ -1,44 +1,10 @@
-[gd_scene format=4 uid="uid://bx8hrd5lrwwff"]
+[gd_scene format=3 uid="uid://bx8hrd5lrwwff"]
 
-[ext_resource type="Texture2D" uid="uid://c56bit7nl456m" path="res://Assets/Pipes.PNG" id="1_r1kwc"]
 [ext_resource type="Script" uid="uid://b1pxkgc21xe4j" path="res://Scripts/pipes.gd" id="2_og227"]
 
-[sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_og227"]
-texture = ExtResource("1_r1kwc")
-0:0/0 = 0
-1:0/0 = 0
-2:0/0 = 0
-
-[sub_resource type="TileSet" id="TileSet_l4tgv"]
-sources/0 = SubResource("TileSetAtlasSource_og227")
-
-[sub_resource type="RectangleShape2D" id="RectangleShape2D_og227"]
-size = Vector2(15.200002, 128.2)
-
-[sub_resource type="RectangleShape2D" id="RectangleShape2D_l4tgv"]
-size = Vector2(5.8999987, 31.2)
-
-[node name="Pipes" type="TileMapLayer" unique_id=1608825735]
+[node name="Pipes" type="Node2D" unique_id=1298040164]
 scale = Vector2(5, 5)
-tile_map_data = PackedByteArray("AAAAAAEAAAAAAAAAAAAAAP7/AAACAAAAAAAAAAIAAAABAAAAAAAAAAMAAAABAAAAAAAAAAQAAAABAAAAAAAAAAUAAAABAAAAAAAAAAYAAAABAAAAAAAAAAcAAAABAAAAAAAAAAgAAAABAAAAAAAAAP3/AAABAAAAAAAAAPz/AAABAAAAAAAAAPv/AAABAAAAAAAAAPr/AAABAAAAAAAAAPn/AAABAAAAAAAAAPj/AAABAAAAAAAAAPf/AAABAAAAAAA=")
-tile_set = SubResource("TileSet_l4tgv")
 script = ExtResource("2_og227")
 
-[node name="CollisionArea" type="Area2D" parent="." unique_id=1145161505]
-
-[node name="CollisionShape2D" type="CollisionShape2D" parent="CollisionArea" unique_id=942176907]
-position = Vector2(7.9999986, 80.49999)
-scale = Vector2(0.9999998, 0.9999998)
-shape = SubResource("RectangleShape2D_og227")
-
-[node name="CollisionShape2D2" type="CollisionShape2D" parent="CollisionArea" unique_id=729657896]
-position = Vector2(8, -80.6)
-scale = Vector2(0.9999998, 0.9999998)
-shape = SubResource("RectangleShape2D_og227")
-
-[node name="ScoreArea" type="Area2D" parent="." unique_id=504156386]
-
-[node name="CollisionShape2D" type="CollisionShape2D" parent="ScoreArea" unique_id=517878387]
-position = Vector2(12.949998, 9.536741e-07)
-scale = Vector2(0.99999976, 0.99999976)
-shape = SubResource("RectangleShape2D_l4tgv")
+[node name="PipeTimer" type="Timer" parent="." unique_id=751850004]
+wait_time = 1.5

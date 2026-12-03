@@ -4,6 +4,7 @@
 [ext_resource type="FontFile" uid="uid://csy4hld411oso" path="res://Assets/Fonts/public_pixel/PublicPixel.ttf" id="2_qpupn"]
 
 [node name="gameover" type="CanvasLayer" unique_id=1385490457]
+process_mode = 3
 
 [node name="Game Over Screen" type="Control" parent="." unique_id=1524341573]
 process_mode = 3
@@ -13,6 +14,7 @@ anchor_right = 1.0
 anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
+mouse_filter = 2
 script = ExtResource("1_fg4p2")
 
 [node name="ColorRect" type="ColorRect" parent="Game Over Screen" unique_id=1927517009]
@@ -29,6 +31,7 @@ offset_bottom = 80.76456
 grow_horizontal = 2
 grow_vertical = 2
 scale = Vector2(1, 1.1066208)
+mouse_filter = 2
 color = Color(0, 0, 0, 0.7411765)
 
 [node name="VBoxContainer" type="VBoxContainer" parent="Game Over Screen/ColorRect" unique_id=633329692]
@@ -40,6 +43,7 @@ anchor_right = 0.5
 anchor_bottom = 0.5
 grow_horizontal = 2
 grow_vertical = 2
+mouse_filter = 2
 theme_override_constants/separation = 13
 
 [node name="Game Over" type="Label" parent="Game Over Screen/ColorRect/VBoxContainer" unique_id=1855690891]
@@ -65,12 +69,14 @@ theme_override_font_sizes/font_size = 8
 text = "Hi:"
 
 [node name="Restart" type="Button" parent="Game Over Screen/ColorRect/VBoxContainer" unique_id=886813912]
+process_mode = 3
 layout_mode = 2
 theme_override_fonts/font = ExtResource("2_qpupn")
 theme_override_font_sizes/font_size = 11
 text = "Restart"
 
 [node name="Quit" type="Button" parent="Game Over Screen/ColorRect/VBoxContainer" unique_id=324666512]
+process_mode = 3
 layout_mode = 2
 theme_override_fonts/font = ExtResource("2_qpupn")
 theme_override_font_sizes/font_size = 10

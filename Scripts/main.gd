@@ -45,8 +45,12 @@ func _on_game_start() -> void:
 
 func _on_pipe_clear() -> void:
 	scoreManager.add_point(1)
-	
+
 	score_gui.set_score(scoreManager.score)
 	score_gui.set_high_score(scoreManager.high_score)
+
+func _input(event: InputEvent) -> void:
+	if event is InputEventMouseButton and event.pressed:
+		print("Mouse click at: ", event.position, " | Hovered: ", get_viewport().gui_get_hovered_control())
 
 	

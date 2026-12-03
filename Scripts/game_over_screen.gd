@@ -32,3 +32,7 @@ func _on_restart_pressed() -> void:
 # Gets called when quit button is pressed
 func _on_quit_pressed() -> void:
 	get_tree().quit() # Quits the game
+
+func _input(event: InputEvent) -> void:
+	if event is InputEventMouseButton and event.pressed:
+		print("Mouse click at: ", event.position, " | Hovered: ", get_viewport().gui_get_hovered_control())

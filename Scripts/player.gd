@@ -27,6 +27,14 @@ func _ready() -> void:
 	if animated_sprite:
 		animated_sprite.play("Idle") # Plays the Idle animation on start
 
+func _unhandled_input(event: InputEvent) -> void:
+	if event is InputEventScreenTouch and event.pressed:
+		physics = true
+		velocity.y = flap_velocity # Make bird flap
+
+		if first_flap:
+			first_flap = false
+			start_game.emit()
 
 # Called every frame. 'delta' is the elapsed time since the previous frame.
 func _physics_process(delta: float) -> void:

@@ -47,6 +47,23 @@ layout_mode = 2
 theme_override_fonts/font = ExtResource("2_qpupn")
 text = "Game Over"
 
+[node name="ScoreContainer" type="HBoxContainer" parent="Game Over Screen/ColorRect/VBoxContainer" unique_id=410877858]
+layout_mode = 2
+size_flags_horizontal = 4
+theme_override_constants/separation = 26
+
+[node name="Score" type="Label" parent="Game Over Screen/ColorRect/VBoxContainer/ScoreContainer" unique_id=1816277671]
+layout_mode = 2
+theme_override_fonts/font = ExtResource("2_qpupn")
+theme_override_font_sizes/font_size = 8
+text = "Score:"
+
+[node name="High Score" type="Label" parent="Game Over Screen/ColorRect/VBoxContainer/ScoreContainer" unique_id=1461714596]
+layout_mode = 2
+theme_override_fonts/font = ExtResource("2_qpupn")
+theme_override_font_sizes/font_size = 8
+text = "Hi:"
+
 [node name="Restart" type="Button" parent="Game Over Screen/ColorRect/VBoxContainer" unique_id=886813912]
 layout_mode = 2
 theme_override_fonts/font = ExtResource("2_qpupn")

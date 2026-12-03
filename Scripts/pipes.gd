@@ -1,5 +1,8 @@
 extends Node2D
 
+# Signals
+signal cleared_pipe
+
 # Nodes
 @onready var pipe_scene = preload("res://Scenes/pipe.tscn")
 @onready var pipe_timer: Timer = $PipeTimer

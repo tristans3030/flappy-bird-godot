@@ -3,6 +3,8 @@ extends Control
 # Get all components of the ui
 @onready var quit_button: Button = $ColorRect/VBoxContainer/Quit
 @onready var restart_button: Button = $ColorRect/VBoxContainer/Restart
+@onready var score_label: Label = $ColorRect/VBoxContainer/ScoreContainer/Score
+@onready var high_score_label: Label = $"ColorRect/VBoxContainer/ScoreContainer/High Score"
 
 # Called when the node enters the scene tree for the first time.
 func _ready() -> void:
@@ -15,8 +17,10 @@ func _ready() -> void:
 func _process(delta: float) -> void:
 	pass
 
-func show_game_over() -> void:
+func show_game_over(score: int, high_score: int) -> void:
 	get_tree().paused = true # Pauses the game
+	score_label.text = "Score: " + str(score)
+	high_score_label.text = "Hi: " + str(high_score)
 	show() # Shows the ui
 	restart_button.grab_focus() # Grabs the focus of controls
 
